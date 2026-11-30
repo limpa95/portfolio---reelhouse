@@ -12,9 +12,8 @@ require("dotenv").config();
 // Create a 'connection pool' using the provided credentials
 const pool = new Pool({
   max: 5,
-  idleTimeoutMillis: 10000,
-  maxLifetimeSeconds: 1800,
-  waitForConnections: true,
+  idleTimeoutMillis: 5000,
+  maxLifetimeSeconds: 300,
   host: process.env.DB_HOST || "localhost",
   user: process.env.DB_USER || "root",
   password: process.env.DB_PASSWORD || "",
