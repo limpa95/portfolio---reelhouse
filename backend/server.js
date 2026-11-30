@@ -22,6 +22,12 @@ const PORT = process.env.PORT || 8505;
 app.use(cors({ credentials: true, origin: "*" }));
 app.use(express.json());
 
+// Health/ping route
+
+app.get("/api", (req, res) => {
+  res.status(200).send("OK");
+});
+
 // API Routes for backend CRUD:
 app.use("/api/movies", require("./routes/moviesRoutes.js"));
 app.use("/api/televisions", require("./routes/televisionsRoutes.js"));
