@@ -15,18 +15,18 @@ const db = require('./database/config.js');
 const app = express();
 const PORT = process.env.PORT || 8505;
 
+// Health/ping route
+
+app.get("/health", (req, res) => {
+  res.status(200).send("OK");
+});
+
 // Middleware:
 
 // Uses cors() middleware to allow cross-origin requests from the frontend
 
-app.use(cors({ credentials: true, origin: "*" }));
+app.use(cors({ origin: "*" }));
 app.use(express.json());
-
-// Health/ping route
-
-app.get("/api", (req, res) => {
-  res.status(200).send("OK");
-});
 
 // API Routes for backend CRUD:
 app.use("/api/movies", require("./routes/moviesRoutes.js"));
